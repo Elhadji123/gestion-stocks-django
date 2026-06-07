@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer {{ object.nom }}{% endblock %}
+{% block page_title %}Supprimer un produit{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header text-danger py-3">Confirmer la suppression</div>
+            <div class="card-body">
+                <p>Vous allez supprimer définitivement le produit :</p>
+                <p class="fw-bold">{{ object.nom }} ({{ object.reference }})</p>
+                <p class="text-muted small">Cette action est irréversible. Les mouvements associés seront également supprimés.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>Supprimer
+                        </button>
+                        <a href="{% url 'stocks:produit_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'auth_base.html' %}
+{% block title %}Connexion — GestStock{% endblock %}
+{% block content %}
+<h5 class="text-center mb-4 fw-semibold">Connexion</h5>
+<form method="post">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        {{ form.username }}
+    </div>
+    <div class="mb-4">
+        <label class="form-label fw-semibold">Mot de passe</label>
+        {{ form.password }}
+    </div>
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter
+    </button>
+</form>
+<hr class="my-3">
+<p class="text-center mb-0" style="font-size:.85rem;">
+    Pas encore de compte ? <a href="{% url 'accounts:inscription' %}" class="fw-semibold">S'inscrire</a>
+</p>
+{% endblock %}

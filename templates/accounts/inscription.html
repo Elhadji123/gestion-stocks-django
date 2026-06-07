@@ -1,0 +1,51 @@
+{% extends 'auth_base.html' %}
+{% block title %}Inscription — GestStock{% endblock %}
+{% block content %}
+<h5 class="text-center mb-4 fw-semibold">Créer un compte</h5>
+<form method="post">
+    {% csrf_token %}
+    <div class="row">
+        <div class="col-6 mb-3">
+            <label class="form-label fw-semibold">Prénom</label>
+            {{ form.first_name }}
+        </div>
+        <div class="col-6 mb-3">
+            <label class="form-label fw-semibold">Nom</label>
+            {{ form.last_name }}
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Email</label>
+        {{ form.email }}
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Adresse</label>
+        {{ form.adresse }}
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Date de naissance</label>
+        {{ form.date_naissance }}
+    </div>
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Mot de passe</label>
+        {{ form.password1 }}
+    </div>
+    <div class="mb-4">
+        <label class="form-label fw-semibold">Confirmer le mot de passe</label>
+        {{ form.password2 }}
+    </div>
+    {% if form.errors %}
+        <div class="alert alert-danger py-2">
+            {% for field in form %}{% for error in field.errors %}<div>{{ error }}</div>{% endfor %}{% endfor %}
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+        </div>
+    {% endif %}
+    <button type="submit" class="btn btn-primary">
+        <i class="bi bi-person-check me-2"></i>S'inscrire
+    </button>
+</form>
+<hr class="my-3">
+<p class="text-center mb-0" style="font-size:.85rem;">
+    Déjà un compte ? <a href="{% url 'accounts:login' %}" class="fw-semibold">Se connecter</a>
+</p>
+{% endblock %}

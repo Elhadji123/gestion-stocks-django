@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}{% if object %}Modifier{% else %}Ajouter{% endif %} un produit{% endblock %}
+{% block page_title %}{% if object %}Modifier{% else %}Ajouter{% endif %} un produit{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header py-3">Informations produit</div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-8">
+                            <label class="form-label fw-semibold">Nom du produit *</label>
+                            {{ form.nom }}
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label fw-semibold">Référence *</label>
+                            {{ form.reference }}
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label fw-semibold">Prix unitaire *</label>
+                            {{ form.prix }}
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label fw-semibold">Quantité en stock</label>
+                            {{ form.quantite_stock }}
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label fw-semibold">Seuil d'alerte</label>
+                            {{ form.seuil_alerte }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Catégorie</label>
+                            {{ form.categorie }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Fournisseur</label>
+                            {{ form.fournisseur }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Description</label>
+                            {{ form.description }}
+                        </div>
+                    </div>
+                    {% if form.errors %}
+                    <div class="alert alert-danger mt-3 py-2">
+                        {% for field in form %}{% for error in field.errors %}<div>{{ field.label }}: {{ error }}</div>{% endfor %}{% endfor %}
+                    </div>
+                    {% endif %}
+                    <div class="d-flex gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check2 me-1"></i>Enregistrer
+                        </button>
+                        <a href="{% url 'stocks:produit_list' %}" class="btn btn-outline-secondary">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

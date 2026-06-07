@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ categorie.nom }}{% endblock %}
+{% block page_title %}{{ categorie.nom }}{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <span>Catégorie</span>
+                {% if perms.stocks.change_category %}
+                <a href="{% url 'stocks:categorie_update' categorie.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <h5>{{ categorie.nom }}</h5>
+                <p class="text-muted">{{ categorie.description|default:"Pas de description" }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header py-3">Produits dans cette catégorie ({{ produits.count }})</div>
+            <div class="card-body p-0">
+                <table class="table table-sm mb-0">
+                    <thead class="table-light"><tr><th>Produit</th><th>Référence</th><th>Stock</th><th>Prix</th></tr></thead>
+                    <tbody>
+                        {% for p in produits %}
+                        <tr>
+                            <td><a href="{% url 'stocks:produit_detail' p.pk %}" class="text-decoration-none">{{ p.nom }}</a></td>
+                            <td><code>{{ p.reference }}</code></td>
+                            <td><span class="badge {% if p.est_en_alerte %}bg-danger{% else %}bg-success{% endif %}">{{ p.quantite_stock }}</span></td>
+                            <td>{{ p.prix|floatformat:0 }} FCFA</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted py-3">Aucun produit</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

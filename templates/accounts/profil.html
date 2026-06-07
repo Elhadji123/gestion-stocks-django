@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Mon profil{% endblock %}
+{% block page_title %}Mon profil{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card text-center p-4">
+            {% if user.photo_profil %}
+                <img src="{{ user.photo_profil.url }}" class="rounded-circle mx-auto mb-3" width="90" height="90" style="object-fit:cover;">
+            {% else %}
+                <div class="mx-auto mb-3 rounded-circle d-flex align-items-center justify-content-center" style="width:90px;height:90px;background:#1c3a5e;color:#fff;font-size:2rem;font-weight:700;">
+                    {{ user.first_name.0 }}{{ user.last_name.0 }}
+                </div>
+            {% endif %}
+            <h5 class="mb-0">{{ user.get_full_name }}</h5>
+            <span class="badge bg-primary mt-1">{{ user.get_role }}</span>
+            <hr>
+            <div class="text-start" style="font-size:.85rem;">
+                <div class="mb-2"><i class="bi bi-envelope me-2 text-muted"></i><strong>{{ user.email }}</strong></div>
+                {% if user.adresse %}<div class="mb-2"><i class="bi bi-geo-alt me-2 text-muted"></i>{{ user.adresse }}</div>{% endif %}
+                {% if user.date_naissance %}<div><i class="bi bi-calendar me-2 text-muted"></i>{{ user.date_naissance|date:"d/m/Y" }}</div>{% endif %}
+            </div>
+            <hr>
+            <a href="{% url 'accounts:changer_mot_de_passe' %}" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-key me-1"></i>Changer le mot de passe
+            </a>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header py-3">Modifier mes informations</div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Prénom</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-semibold">Nom</label>
+                            {{ form.last_name }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Adresse</label>
+                            {{ form.adresse }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Photo de profil</label>
+                            {{ form.photo_profil }}
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check2 me-1"></i>Enregistrer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
